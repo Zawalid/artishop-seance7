@@ -1,0 +1,86 @@
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    ✔ paiement accepté : statut PAYEE et débit de 535 MAD
+    ✔ paiement refusé : statut REFUSEE
+
+  Panier – verifierQuantite
+    ✔ TC01 – refuse la quantité 0
+    ✔ TC02 – accepte la quantité 1
+    ✔ TC03 – accepte la quantité 12
+    ✔ TC04 – refuse la quantité 13 (stock insuffisant)
+
+  Panier – calculerTotal
+    ✔ applique RAMADAN20 (−20 %)
+    ✔ TC05 – facture la livraison sous 1 000 MAD
+    ✔ TC06 – offre la livraison dès 1 000 MAD
+    1) TC07 – n'applique RAMADAN20 qu'une seule fois
+
+
+  9 passing (6ms)
+  1 failing
+
+  1) Panier – calculerTotal
+       TC07 – n'applique RAMADAN20 qu'une seule fois:
+
+      AssertionError: expected 355 to equal 435
+      + expected - actual
+
+      -355
+      +435
+      
+      at Context.<anonymous> (test/unit/panier.test.js:49:22)
+      at process.processImmediate (node:internal/timers:534:21)
+
+
+
+make: *** [test-unit] Error 1
+npm run test:unit
+
+> artishop@1.1.0 test:unit
+> mocha "test/unit/**/*.test.js"
+
+
+
+  Commande – paiement simulé (stub)
+    ✔ paiement accepté : statut PAYEE et débit de 535 MAD
+    ✔ paiement refusé : statut REFUSEE
+
+  Panier – verifierQuantite
+    ✔ TC01 – refuse la quantité 0
+    ✔ TC02 – accepte la quantité 1
+    ✔ TC03 – accepte la quantité 12
+    ✔ TC04 – refuse la quantité 13 (stock insuffisant)
+
+  Panier – calculerTotal
+    ✔ applique RAMADAN20 (−20 %)
+    ✔ TC05 – facture la livraison sous 1 000 MAD
+    ✔ TC06 – offre la livraison dès 1 000 MAD
+    ✔ TC07 – n'applique RAMADAN20 qu'une seule fois
+
+
+  10 passing (5ms)
+
+npm run test:integration
+
+> artishop@1.1.0 test:integration
+> mocha "test/integration/**/*.test.js"
+
+
+
+  API ArtiShop (intégration : routes + règles métier)
+    ✔ GET /health répond ok
+    ✔ GET /api/products renvoie le catalogue
+    ✔ POST /api/cart/total applique RAMADAN20 et la livraison
+
+
+  3 passing (28ms)
+
+mkdir -p dist
+tar -czf dist/artishop-1.1.0.tar.gz src public package.json package-lock.json README.md
+Archive créée : dist/artishop-1.1.0.tar.gz
